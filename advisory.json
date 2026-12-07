@@ -1,0 +1,110 @@
+{
+  "schema": "cve-repo-advisory/1",
+  "repo": "Teycir/julep-native-venv-rce",
+  "as_of": "2026-12-07",
+  "source_of_truth": "This repository's own files. Null means not recorded here; never infer or invent values.",
+  "title": "Julep: native_venv execution tier -> host RCE, plus Python hardening bypasses",
+  "product": {
+    "name": "julep-ai/julep",
+    "upstream": "https://github.com/julep-ai/julep"
+  },
+  "summary": "The `native_venv` tier executes arbitrary bundle source on the host (RCE). The tier-aware import denylist and the restricted `__builtins__` hardening are both bypassable.",
+  "affected": null,
+  "fix_status": "Not fixed: README's latest re-check concludes RT-01 remains fully exploitable",
+  "cwe": [
+    "CWE-94",
+    "CWE-693"
+  ],
+  "findings": [
+    {
+      "id": "RT-01",
+      "title": "`native_venv` tier executes arbitrary bundle source -> host RCE",
+      "severity": "High",
+      "cvss_version": "3.1",
+      "cvss_score": 7.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "cwe": [
+        "CWE-94"
+      ],
+      "cve": null,
+      "status": "Remains exploitable",
+      "note": "Proposed upper bound; README gives 8.8 for PR:L deployment variants and 6.7 if publication is treated as local"
+    },
+    {
+      "id": "RT-02",
+      "title": "Tier-aware import denylist bypassed via `attrgetter`/`__globals__`",
+      "severity": "Remediation bypass",
+      "cvss_version": null,
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": null,
+      "status": null,
+      "note": null
+    },
+    {
+      "id": "RT-03",
+      "title": "Restricted `__builtins__` bypassed via `__subclasses__` -> `sys.modules['os']`",
+      "severity": "Remediation bypass",
+      "cvss_version": null,
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cwe": [
+        "CWE-693"
+      ],
+      "cve": null,
+      "status": null,
+      "note": null
+    },
+    {
+      "id": "RT-04",
+      "title": "Layered controls block payloads but break legitimate `import packaging`",
+      "severity": "Informational",
+      "cvss_version": null,
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": null,
+      "note": null
+    }
+  ],
+  "cve": {
+    "ids": [],
+    "status": "No CVE assigned; README states no CVE path remains open and disclosure proceeds via this repository"
+  },
+  "related_cves": [],
+  "disclosure": "Public since 2026-11-26T13:15:06Z; VulnCheck case 8d8e3d06-120c-407f-8948-b9fecded18a3 filed 2026-11-26 for CVE coordination (README)",
+  "status": "Public; no CVE assigned; RT-01 unfixed.",
+  "notes": [
+    "Start with vendor-facing-report.md for vendor triage; the rest of the repo is the supporting evidence archive."
+  ],
+  "files": {
+    "readme": "README.md",
+    "reports": [
+      "vendor-facing-report.md",
+      "report-hardening-verification.md",
+      "report-rt01.md"
+    ],
+    "status_records": [
+      "TIMELINE.md"
+    ],
+    "poc": [
+      "poc/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "submission/"
+    ],
+    "disclosure": [],
+    "assigned_cve_records": [],
+    "checksums": [
+      "SHA256SUMS-hardening.txt",
+      "SHA256SUMS.txt"
+    ]
+  }
+}
